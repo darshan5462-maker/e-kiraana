@@ -1,41 +1,62 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Vendor Products</title>
+  <title>Add Product</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <h2>Add Product</h2>
 
-<input id="storeId" placeholder="Store ID (e.g. S1)">
-<input id="cat" placeholder="Category">
-<input id="name" placeholder="Product Name">
-<input id="brand" placeholder="Brand">
-<input id="price" type="number" placeholder="Price">
-<input id="unit" placeholder="Unit">
+<select id="store"></select><br><br>
+
+<input id="category" placeholder="Category"><br>
+<input id="name" placeholder="Product Name"><br>
+<input id="brand" placeholder="Brand"><br>
+<input id="price" placeholder="Price"><br>
+<input id="unit" placeholder="Unit"><br><br>
 
 <button onclick="add()">Add Product</button>
 
 <script>
-const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+const API = "https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
 const vendor = localStorage.getItem("user");
 
+/* 1️⃣ Load vendor stores automatically */
+fetch(API,{
+  method:"POST",
+  body:JSON.stringify({
+    action:"vendorStores",
+    vendor: vendor
+  })
+})
+.then(r=>r.json())
+.then(rows=>{
+  rows.slice(1).forEach(s=>{
+    store.innerHTML += `
+      <option value="${s[0]}">${s[1]} (${s[0]})</option>
+    `;
+  });
+});
+
+/* 2️⃣ Add product to selected store */
 function add(){
   fetch(API,{
     method:"POST",
     body:JSON.stringify({
       action:"vendorAddProduct",
-      vendor,
-      storeId:storeId.value,
-      category:cat.value,
-      productName:name.value,
-      brand:brand.value,
-      price:price.value,
-      unit:unit.value
+      vendor: vendor,
+      storeId: store.value,
+      category: category.value,
+      productName: name.value,
+      brand: brand.value,
+      price: price.value,
+      unit: unit.value
     })
-  }).then(r=>r.json()).then(d=>{
-    alert(d.ok ? "Product Added" : d.msg);
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    alert(d.ok ? "Product Added Successfully" : d.msg);
   });
 }
 </script>

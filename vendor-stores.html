@@ -15,7 +15,7 @@ const vendor = localStorage.getItem("user");
 
 fetch(API,{
   method:"POST",
-  body:JSON.stringify({action:"vendorStores", vendor})
+  body:JSON.stringify({action:"vendorStores", vendor:vendor})
 })
 .then(r=>r.json())
 .then(rows=>{

@@ -1,28 +1,42 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Stores</title>
+  <title>Nearby Stores</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2>Nearby Stores</h2>
-<div id="list"></div>
+<h2 class="header">Nearby Stores</h2>
+<div id="stores"></div>
 
 <script>
-const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
-fetch(API,{method:"POST",body:JSON.stringify({action:"stores"})})
-.then(r=>r.json()).then(rows=>{
-  rows.slice(1).forEach(s=>{
-    list.innerHTML+=`
-      <div class="card" onclick="openStore('${s[0]}')">
-        <b>${s[1]}</b><br>⭐ ${s[3]} • ${s[4]}
-      </div>`;
+const API = "https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+
+fetch(API,{
+  method:"POST",
+  body:JSON.stringify({ action:"stores" })
+})
+.then(r => r.json())
+.then(rows => {
+  if (rows.length <= 1) {
+    stores.innerHTML = "<p>No stores available</p>";
+    return;
+  }
+
+  rows.slice(1).forEach(s => {
+    stores.innerHTML += `
+      <div class="card" onclick="selectStore('${s[0]}')">
+        <b>${s[1]}</b><br>
+        Area: ${s[2]}<br>
+        ⭐ ${s[3]} | ⏱ ${s[4]}
+      </div>
+    `;
   });
 });
-function openStore(id){
-  localStorage.setItem("storeId",id);
-  location.href="categories.html";
+
+function selectStore(id){
+  localStorage.setItem("storeId", id);
+  location.href = "categories.html";
 }
 </script>
 

@@ -6,21 +6,35 @@
 </head>
 <body>
 
-<h2>Categories</h2>
+<h2 class="header">Categories</h2>
 <div id="cats"></div>
 
 <script>
-const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
-fetch(API,{method:"POST",body:JSON.stringify({action:"categories"})})
-.then(r=>r.json()).then(rows=>{
-  rows.slice(1).forEach(c=>{
-    cats.innerHTML+=`
-      <div class="card" onclick="go('${c[1]}')">${c[1]}</div>`;
+const API = "https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+
+fetch(API,{
+  method:"POST",
+  body:JSON.stringify({ action:"categories" })
+})
+.then(r => r.json())
+.then(rows => {
+  if (rows.length <= 1) {
+    cats.innerHTML = "<p>No categories found</p>";
+    return;
+  }
+
+  rows.slice(1).forEach(c => {
+    cats.innerHTML += `
+      <div class="card" onclick="go('${c[1]}')">
+        ${c[1]}
+      </div>
+    `;
   });
 });
-function go(cat){
-  localStorage.setItem("category",cat);
-  location.href="products.html";
+
+function go(name){
+  localStorage.setItem("category", name);
+  location.href = "products.html";
 }
 </script>
 
