@@ -6,36 +6,37 @@
 </head>
 <body>
 
-<h2>Cart</h2>
-<ul id="c"></ul>
-<h3 id="t"></h3>
-<button onclick="place()">Place Order</button>
+<h2>Your Cart</h2>
+<div id="c"></div>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<button onclick="checkout()">Checkout</button>
 
 <script>
-const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
-let cart=JSON.parse(localStorage.getItem("cart")||"[]");
-let total=0;
-cart.forEach(i=>{
- c.innerHTML+=`<li>${i.n} - ₹${i.p}</li>`;
- total+=i.p;
-});
-t.innerText="Total ₹"+total;
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+let sum = 0;
 
-function place(){
- fetch(API,{
-  method:"POST",
-  body:JSON.stringify({
-    action:"order",
-    customer:localStorage.getItem("user"),
-    storeId:localStorage.getItem("storeId"),
-    items:JSON.stringify(cart),
-    total,
-    payment:"UPI"
-  })
- }).then(()=>{
-  localStorage.removeItem("cart");
-  location.href="orders.html";
- });
+cart.forEach((i, idx)=>{
+  sum += i.price;
+  c.innerHTML += `
+    <div class="card">
+      ${i.name} - ₹${i.price}
+      <button onclick="remove(${idx})">❌</button>
+    </div>
+  `;
+});
+
+total.innerText = sum;
+
+function remove(i){
+  cart.splice(i,1);
+  localStorage.setItem("cart",JSON.stringify(cart));
+  location.reload();
+}
+
+function checkout(){
+  location.href="checkout.html";
 }
 </script>
 
