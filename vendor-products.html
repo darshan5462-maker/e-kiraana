@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vendor Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Add Product</h2>
+
+<input id="storeId" placeholder="Store ID (e.g. S1)">
+<input id="cat" placeholder="Category">
+<input id="name" placeholder="Product Name">
+<input id="brand" placeholder="Brand">
+<input id="price" type="number" placeholder="Price">
+<input id="unit" placeholder="Unit">
+
+<button onclick="add()">Add Product</button>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+const vendor = localStorage.getItem("user");
+
+function add(){
+  fetch(API,{
+    method:"POST",
+    body:JSON.stringify({
+      action:"vendorAddProduct",
+      vendor,
+      storeId:storeId.value,
+      category:cat.value,
+      productName:name.value,
+      brand:brand.value,
+      price:price.value,
+      unit:unit.value
+    })
+  }).then(r=>r.json()).then(d=>{
+    alert(d.ok ? "Product Added" : d.msg);
+  });
+}
+</script>
+
+</body>
+</html>

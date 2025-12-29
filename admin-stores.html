@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Stores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Store Assignment</h2>
+<div id="a"></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+
+fetch(API,{method:"POST",body:JSON.stringify({action:"stores"})})
+.then(r=>r.json())
+.then(rows=>{
+  rows.slice(1).forEach((s,i)=>{
+    a.innerHTML+=`
+      <div class="card">
+        ${s[1]} (Current: ${s[5]})<br>
+        <input placeholder="New Vendor Username" id="v${i}">
+        <button onclick="chg(${i+2},'v${i}')">Change</button>
+      </div>`;
+  });
+});
+
+function chg(row,id){
+  fetch(API,{
+    method:"POST",
+    body:JSON.stringify({
+      action:"reassignStore",
+      row,
+      newVendor:document.getElementById(id).value
+    })
+  }).then(()=>alert("Updated"));
+}
+</script>
+
+</body>
+</html>

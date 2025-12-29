@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Products</h2>
+<div id="p"></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+const storeId=localStorage.getItem("storeId");
+const category=localStorage.getItem("category");
+let cart=JSON.parse(localStorage.getItem("cart")||"[]");
+
+fetch(API,{
+ method:"POST",
+ body:JSON.stringify({action:"products",storeId,category})
+}).then(r=>r.json()).then(rows=>{
+ rows.slice(1).forEach(i=>{
+  p.innerHTML+=`
+   <div class="card">
+    ${i[3]} (${i[4]})<br>
+    ₹${i[5]} / ${i[6]}
+    <button onclick="add('${i[3]}',${i[5]})">Add</button>
+   </div>`;
+ });
+});
+function add(n,p){
+ cart.push({n,p});
+ localStorage.setItem("cart",JSON.stringify(cart));
+ alert("Added to cart");
+}
+</script>
+
+</body>
+</html>

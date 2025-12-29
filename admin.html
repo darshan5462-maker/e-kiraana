@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+<div class="card" id="s"></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+fetch(API,{method:"POST",body:JSON.stringify({action:"adminStats"})})
+.then(r=>r.json()).then(d=>{
+ s.innerHTML=`
+ Users: ${d.users}<br>
+ Orders: ${d.orders}<br>
+ Revenue: ₹${d.revenue}
+ `;
+});
+</script>
+
+</body>
+</html>

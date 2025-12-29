@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Stores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>My Stores</h2>
+<div id="s"></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+const vendor = localStorage.getItem("user");
+
+fetch(API,{
+  method:"POST",
+  body:JSON.stringify({action:"vendorStores", vendor})
+})
+.then(r=>r.json())
+.then(rows=>{
+  rows.slice(1).forEach(st=>{
+    s.innerHTML+=`
+      <div class="card">
+        <b>${st[1]}</b><br>
+        Area: ${st[2]}<br>
+        Rating: ⭐${st[3]}
+      </div>`;
+  });
+});
+</script>
+
+</body>
+</html>

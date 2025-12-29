@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Login</h2>
+
+<input id="u" placeholder="Username">
+<input id="p" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p>New user?
+    <a href="register.html">Register here</a>
+</p>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+function login(){
+  fetch(API,{
+    method:"POST",
+    body:JSON.stringify({action:"login",username:u.value,password:p.value})
+  }).then(r=>r.json()).then(d=>{
+    if(!d.ok) return alert("Invalid Login");
+    localStorage.setItem("user",d.user);
+    if(d.role==="customer") location.href="home.html";
+    if(d.role==="vendor") location.href="vendor.html";
+    if(d.role==="admin") location.href="admin.html";
+  });
+}
+</script>
+
+</body>
+</html>

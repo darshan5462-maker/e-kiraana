@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Orders</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>My Orders</h2>
+<div id="o"></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbzk3E-2rVcZA_TqdjsEq94nQjynW9af6K_me17m-hMWFRVDY07DJuHsKsAFKGnnHDA/exec";
+fetch(API,{
+ method:"POST",
+ body:JSON.stringify({action:"orders",customer:localStorage.getItem("user")})
+}).then(r=>r.json()).then(rows=>{
+ rows.slice(1).forEach(i=>{
+  o.innerHTML+=`
+   <div class="card">
+    Order ${i[0]}<br>
+    ₹${i[4]} • ${i[5]}
+   </div>`;
+ });
+});
+</script>
+
+</body>
+</html>
